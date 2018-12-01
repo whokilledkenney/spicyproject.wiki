@@ -61,6 +61,11 @@ lmer.full <- lmer(y ~ x1 + x2 + (1|subject) + (1|stimuli), data=df.name)
 anova(lmer.null, lmer.full)
 ```
 
+## Useful Links:
+
+* [R companion for lmerTest tutorial](http://www2.compute.dtu.dk/courses/02930/SummerschoolMaterialWeb/Readingmaterial/MixedModels-TuesdayandFriday/Packageandtutorialmaterial/lmerTestTutorial.pdf)
+* [Very basic tutorial for performing LMER](https://docs.google.com/viewer?url=http%3A%2F%2Fwww.bodowinter.com%2Ftutorial%2Fbw_LME_tutorial2.pdf&embedded=true&chrome=false&dov=1)
+
 ***
 # Bootstrapping
 
