@@ -11,10 +11,55 @@ A problem with this simple linear regression occurs if participants give multipl
 The mixture of fixed and random effects is what makes the mixed model a mixed model. Our updated R formula looks like this: `y ~ x1 + x2 + (1|subject) + ε`. What the `(1|subject)` is saying is “assume an intercept that’s different for each
 subject”, with the "1" standing for the intercept here. You can think of this formula as telling your model that it should expect that there’s going to be multiple responses per subject, and these responses will depend on each subject’s baseline level.
 
-## Mixed Models in R: the "lme4" Package
+## The "lme4" Package
 
 In R, `lmer()` is the command for fitting linear mixed-effects models. The `lme4` package provides functions for fitting and analyzing mixed models: linear (`lm`), generalized linear (`glmer`), and nonlinear (`nlmer`). 
 
+### Mixed Models in R
+
+First, install or load the `lme4` package.
+
+```
+install.packages("lme4")
+
+library(lme4)
+```
+
+Next, you need to account for missing values in your data. A few N/A values in your dataset won't ruin your mixed model analyses, but too many might.
+
+```
+# for necessary variables, check for missing values
+which(is.na(dataset$variable.name))
+```
+
+Now we're gonna create our mixed model using the `lmer` command. We create a separate R object for each model using an assignment operator. If we were to just input `lmer(DV ~ IV, data=df.name)`, we'd get an error message because our model needs a random effect and we only specified a single fixed effect. You can add random effects for subjects (i.e., participants) and for items (i.e., stimuli or scenarios). 
+
+```
+new.lmer.model <- lmer(y ~ x + (1|subject) + (1|stimuli), data=df.name)
+```
+
+You've now saved the new linear mixed-effects model in R. You can get a summary of this model:
+
+```
+summary(new.lmer.model)
+```
+
+In the `summary()` command output, focus primarily on the "Random Effects" and "Fixed Effects" portions. For the Random Effects, the "Std. Dev." column tells you how much variability in the dependent variable there is due to subject and stimuli (our two random effects). The "Residual" stands for the variability that's not due to subject and stimuli; this is our "ε", the “random” deviations from the predicted values that are not due to subjects and items. In the Fixed Effects output, the coefficient (the variable right below "(Intercept)") represents the slope for the phenomena-of-interest's effect. 
+
+If you wanted to add an additional fixed effect:
+
+```
+new.lmer.model <- lmer(y ~ x1 + x2 + (1|subject) + (1|stimuli), data=df.name)
+```
+
+To compare two different LMER models–one with the effect and one without the effect–run an ANOVA. So, you have one null model and one full model. 
+
+```
+lmer.null <- lmer(y ~ x1 + (1|subject) + (1|stimuli), data=df.name)
+lmer.full <- lmer(y ~ x1 + x2 + (1|subject) + (1|stimuli), data=df.name)
+
+anova(lmer.null, lmer.full)
+```
 
 ***
 # Bootstrapping
