@@ -40,6 +40,7 @@ new.lmer.model <- lmer(y ~ x + (1|subject) + (1|stimuli), data=df.name)
 
 You've now saved the new linear mixed-effects model in R. You can get a summary of this model:
 
+
 ```
 summary(new.lmer.model)
 ```
